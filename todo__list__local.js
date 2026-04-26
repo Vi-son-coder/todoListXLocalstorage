@@ -62,7 +62,6 @@ function saveToLocal(){
 function add__todo(e) {
   let input = document.querySelector(".addtodo input");
   let input__todo = input.value.trim();
-
   let id__todo = Date.now();
 
   let todo = {
@@ -71,7 +70,10 @@ function add__todo(e) {
     done: false,
     selected: false,
   };
-
+  if(input__todo == ""){
+    alert("Cần nhập việc làm");
+    return;
+  }
   todo__list.push(todo);
   form__add.reset();
   saveToLocal();
